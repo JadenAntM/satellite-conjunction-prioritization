@@ -105,7 +105,7 @@ def run_ablation(cohorts, config):
     for fold, train, test in _outer(events, config["folds"]):
         part = test[KEYS].assign(cutoff=config["primary_cutoff"])
         for name, columns in groups.items():
-            slug = re.sub(r"[^a-z]+", "_", name).strip("_")
+            slug = re.sub(r"[^a-z]+", "_", name.lower()).strip("_")
             part[f"B_minus_{slug}"] = fit_scores(train, test, "random_forest",
                                                  columns=[c for c in snapshot if c not in columns])
             part[f"only_{slug}"] = fit_scores(train, test, "random_forest", columns=columns)
