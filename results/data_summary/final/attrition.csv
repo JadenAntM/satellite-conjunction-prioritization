@@ -1,0 +1,7 @@
+step,removed,remaining,cutoff_days
+events after cleaning,0,15321,
+fewer than two messages,225,15096,
+final message not within the last day before TCA,4142,10954,
+no message visible at 2 days,922,10032,2.0
+no message visible at 3 days,1566,9388,3.0
+no message visible at 4 days,2260,8694,4.0

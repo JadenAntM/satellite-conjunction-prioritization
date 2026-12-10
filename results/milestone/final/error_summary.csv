@@ -1,0 +1,10 @@
+model,category,events,expected_reviewed,expected_not_reviewed
+latest_risk,high_endpoint_missed,60,0.0,60.0
+latest_risk,low_endpoint_reviewed,335,335.0,0.0
+latest_risk,late_threshold_crossing,27,0.0,27.0
+B_random_forest,high_endpoint_missed,40,0.0,40.0
+B_random_forest,low_endpoint_reviewed,315,315.0,0.0
+B_random_forest,late_threshold_crossing,27,3.0,24.0
+D_random_forest,high_endpoint_missed,38,0.0,38.0
+D_random_forest,low_endpoint_reviewed,313,313.0,0.0
+D_random_forest,late_threshold_crossing,27,0.0,27.0

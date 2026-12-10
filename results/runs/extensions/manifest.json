@@ -1,0 +1,108 @@
+{
+  "started_utc": "2026-12-09T23:35:24.948819+00:00",
+  "main_run": "results/runs/main",
+  "main_prediction_sha256": "96323a19435b50e3485204fce957f90bc67f56c0e9d5f3fc3654fcf8f0de231d",
+  "parts": [
+    "ensemble",
+    "weighted",
+    "ablation"
+  ],
+  "grids": {
+    "logistic": {
+      "C": [
+        0.01,
+        0.1,
+        1,
+        10
+      ]
+    },
+    "random_forest": {
+      "max_depth": [
+        6,
+        8,
+        12
+      ],
+      "min_samples_leaf": [
+        5,
+        10,
+        20
+      ]
+    },
+    "hgb": {
+      "learning_rate": [
+        0.05,
+        0.1
+      ],
+      "max_iter": [
+        150,
+        300
+      ],
+      "max_leaf_nodes": [
+        7,
+        15,
+        31
+      ]
+    }
+  },
+  "inner_seed": 20261135,
+  "config": {
+    "cutoffs": [
+      2,
+      3,
+      4
+    ],
+    "primary_cutoff": 3,
+    "information_sets": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "families": [
+      "logistic",
+      "random_forest",
+      "hgb"
+    ],
+    "folds": 5,
+    "split_seed": 20261005,
+    "bootstrap_seed": 20261055,
+    "bootstrap_repeats": 1000,
+    "budgets": [
+      0.01,
+      0.02,
+      0.05,
+      0.1
+    ]
+  },
+  "source_sha256": {
+    "cli.py": "071ef10a6231c41cfbd81cd0ef70cd25ad36388209f214f9540c06a02ac0f309",
+    "calibration.py": "ad7911c08a2aab316d12f0f701a6a9d611253a19658ef3b195794453af18df33",
+    "extensions.py": "8caca9a5b561b27aec0f4c5968698b23cbced609d10e103c1b733c291e17c31d",
+    "plots.py": "9a2faddea9b8826964b489f434f5b6f5b345d498e4e828d6f2276dc1d8292b7f",
+    "__init__.py": "12698288e9bd548575eb89b0e106fe04c7cffa01476ca87ce45d46ad89c10c08",
+    "metrics.py": "15f9d3992e4ac18cf06c2f382530b4165092763437f60b0d832cf70ca7200b07",
+    "experiment.py": "3754279375968dae2c293357e2ff0569875250ca4fca35ae4fa2b3c724e76dc7",
+    "schema.py": "3aa80cdd75e85b55b3786fb0942ac27d2ca888402a22ad6d7b38fb43ada33c25",
+    "data.py": "bb514a5e462edf8d5b4f4d8e4ecc39a4e18865202cb2182fd552782b3226a815",
+    "milestone.py": "9446c2577efe84d35aaf85348727238c7000a80f73110ad3c57e855e8fb5014c",
+    "features.py": "a371f74cd6f3ab16918e38bf505b405d71e7f5e63bdbbc489a3fb5e7a95bad97",
+    "__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "models.py": "adb4637afa11a3f16062c7ebf4a40d41b8cdef7499d637edb4c4793410cfcd90",
+    "describe.py": "ec93b83e6d667b3b8a8cae3176d2a80cb739f2d9417299634a34699eb244e0ed",
+    "archive.py": "233f056121d6ed3990784138cafaed854432d2901dec7b996ab37f325cf6eac7"
+  },
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  },
+  "evidence_status": "Exploratory extensions on the same explored benchmark and folds; not independent validation.",
+  "completed_utc": "2026-12-09T23:43:10.969581+00:00",
+  "elapsed_seconds": 466.01474109599997,
+  "prediction_sha256": {
+    "ablation_predictions.csv": "3d6d458328f0b3242f9d805ef1d37fcc4afb1e1925af92ff9afd4105720e3da1",
+    "ensemble_predictions.csv": "96a051f25551a4d4742241321be4cc6f98fe0f6d79692c59d428c5982645dc50",
+    "weighted_predictions.csv": "7df32275a82b22080c27802102fcf315e6acab4428d5d46090b16218e0156adb"
+  }
+}

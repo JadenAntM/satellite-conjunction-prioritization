@@ -1,0 +1,7 @@
+field,reason
+event_id,identifier
+mission_id,identifier (grouping only)
+F10,space-weather index excluded from predictors
+F3M,space-weather index excluded from predictors
+SSN,space-weather index excluded from predictors
+AP,space-weather index excluded from predictors

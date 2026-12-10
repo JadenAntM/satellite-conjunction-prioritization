@@ -1,0 +1,122 @@
+[
+  {
+    "family": "logistic",
+    "outer_fold": 0,
+    "training_n": 6955,
+    "evaluation_n": 1739,
+    "outer_group_overlap": 0,
+    "raw_scores_reproduced": true
+  },
+  {
+    "family": "random_forest",
+    "outer_fold": 0,
+    "training_n": 6955,
+    "evaluation_n": 1739,
+    "outer_group_overlap": 0,
+    "raw_scores_reproduced": true
+  },
+  {
+    "family": "hgb",
+    "outer_fold": 0,
+    "training_n": 6955,
+    "evaluation_n": 1739,
+    "outer_group_overlap": 0,
+    "raw_scores_reproduced": true
+  },
+  {
+    "family": "logistic",
+    "outer_fold": 1,
+    "training_n": 6955,
+    "evaluation_n": 1739,
+    "outer_group_overlap": 0,
+    "raw_scores_reproduced": true
+  },
+  {
+    "family": "random_forest",
+    "outer_fold": 1,
+    "training_n": 6955,
+    "evaluation_n": 1739,
+    "outer_group_overlap": 0,
+    "raw_scores_reproduced": true
+  },
+  {
+    "family": "hgb",
+    "outer_fold": 1,
+    "training_n": 6955,
+    "evaluation_n": 1739,
+    "outer_group_overlap": 0,
+    "raw_scores_reproduced": true
+  },
+  {
+    "family": "logistic",
+    "outer_fold": 2,
+    "training_n": 6956,
+    "evaluation_n": 1738,
+    "outer_group_overlap": 0,
+    "raw_scores_reproduced": true
+  },
+  {
+    "family": "random_forest",
+    "outer_fold": 2,
+    "training_n": 6956,
+    "evaluation_n": 1738,
+    "outer_group_overlap": 0,
+    "raw_scores_reproduced": true
+  },
+  {
+    "family": "hgb",
+    "outer_fold": 2,
+    "training_n": 6956,
+    "evaluation_n": 1738,
+    "outer_group_overlap": 0,
+    "raw_scores_reproduced": true
+  },
+  {
+    "family": "logistic",
+    "outer_fold": 3,
+    "training_n": 6955,
+    "evaluation_n": 1739,
+    "outer_group_overlap": 0,
+    "raw_scores_reproduced": true
+  },
+  {
+    "family": "random_forest",
+    "outer_fold": 3,
+    "training_n": 6955,
+    "evaluation_n": 1739,
+    "outer_group_overlap": 0,
+    "raw_scores_reproduced": true
+  },
+  {
+    "family": "hgb",
+    "outer_fold": 3,
+    "training_n": 6955,
+    "evaluation_n": 1739,
+    "outer_group_overlap": 0,
+    "raw_scores_reproduced": true
+  },
+  {
+    "family": "logistic",
+    "outer_fold": 4,
+    "training_n": 6955,
+    "evaluation_n": 1739,
+    "outer_group_overlap": 0,
+    "raw_scores_reproduced": true
+  },
+  {
+    "family": "random_forest",
+    "outer_fold": 4,
+    "training_n": 6955,
+    "evaluation_n": 1739,
+    "outer_group_overlap": 0,
+    "raw_scores_reproduced": true
+  },
+  {
+    "family": "hgb",
+    "outer_fold": 4,
+    "training_n": 6955,
+    "evaluation_n": 1739,
+    "outer_group_overlap": 0,
+    "raw_scores_reproduced": true
+  }
+]

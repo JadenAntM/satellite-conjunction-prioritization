@@ -1,0 +1,4 @@
+cutoff_days,native_events,native_positives,matched_events,matched_positives,matched_prevalence,related_groups,missions,median_visible_messages,median_visible_span_days
+2,10032,201,8694,160,0.01840349666436623,8637,19,14.0,4.571349432870371
+3,9388,179,8694,160,0.01840349666436623,8637,19,11.0,3.5684557986111107
+4,8694,160,8694,160,0.01840349666436623,8637,19,8.0,2.566341655092593

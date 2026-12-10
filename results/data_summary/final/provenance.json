@@ -1,0 +1,31 @@
+{
+  "processed_directory": "data/processed",
+  "primary_cutoff": 3,
+  "input_sha256": {
+    "audit.json": "85504aa5dc0b5f16e61d80e993fe6c455c49b780b982da4a36df035c62075ee2",
+    "matched_k2.csv": "331580e6402f496c287a3c85e30d523fc9300da820544ae636d732be119b031c",
+    "matched_k3.csv": "29dada30367e79b2ae81e6b017629ef801ff962f4f78fb2bddb782bb549db661",
+    "matched_k4.csv": "7e35d9ed0798d4eea96c931c8eb9585e50c1d16481e322b7e0b51f50a8432e9b",
+    "splits.csv": "7c99f93f2ddae35dfa335242bbddc8fb3aaf38951b1dafab49e9e89ead153036"
+  },
+  "history_fields": [
+    "risk",
+    "miss_distance",
+    "t_sigma_r",
+    "t_sigma_t",
+    "t_sigma_n",
+    "c_sigma_r",
+    "c_sigma_t",
+    "c_sigma_n"
+  ],
+  "history_statistics": [
+    "mean",
+    "std",
+    "max",
+    "change",
+    "rate",
+    "last_change"
+  ],
+  "snapshot_columns": 97,
+  "history_columns": 50
+}

@@ -1,0 +1,24 @@
+information_set,group,features,median_missing_fraction,max_missing_fraction
+A,risk estimate,1,0.0,0.0
+B,chaser object class,1,0.0,0.0
+B,chaser orbit and orbit determination,18,0.0,0.3004370830457787
+B,chaser uncertainty/covariance,22,0.10110420979986197,0.10110420979986197
+B,encounter geometry,3,0.0,0.0
+B,relative state,8,0.0,0.0
+B,risk estimate,4,0.0,0.0
+B,target orbit and orbit determination,18,0.0,0.020243846330802853
+B,target uncertainty/covariance,22,0.10110420979986197,0.10110420979986197
+B,timing,1,0.0,0.0
+C,history summary,48,0.0,0.024499654934437544
+C,sequence length/span,2,0.0,0.0
+D,chaser object class,1,0.0,0.0
+D,chaser orbit and orbit determination,18,0.0,0.3004370830457787
+D,chaser uncertainty/covariance,22,0.10110420979986197,0.10110420979986197
+D,encounter geometry,3,0.0,0.0
+D,history summary,48,0.0,0.024499654934437544
+D,relative state,8,0.0,0.0
+D,risk estimate,4,0.0,0.0
+D,sequence length/span,2,0.0,0.0
+D,target orbit and orbit determination,18,0.0,0.020243846330802853
+D,target uncertainty/covariance,22,0.10110420979986197,0.10110420979986197
+D,timing,1,0.0,0.0
