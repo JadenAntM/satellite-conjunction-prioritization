@@ -35,3 +35,18 @@ def test_calibrator_support_gate_and_raw_probability_preserved():
     np.testing.assert_array_equal(calibrated["raw"], outer)
     assert np.isfinite(calibrated["platt"]).all()
     assert "isotonic" not in fit_calibrators(inner[:80], labels[:80], outer)
+
+
+@pytest.mark.parametrize("family", ["logistic", "random_forest", "hgb"])
+def test_balanced_option_sets_class_weight_and_defaults_stay_unweighted(family):
+    assert make_model(family, "B").named_steps["estimator"].class_weight is None
+    assert make_model(family, "B", balanced=True).named_steps["estimator"].class_weight == "balanced"
+
+
+def test_column_override_and_params_reach_the_pipeline():
+    estimator = make_model("random_forest", "B", columns=["latest__risk", "latest__miss_distance"],
+                           params={"max_depth": 3})
+    assert estimator.named_steps["estimator"].max_depth == 3
+    assert estimator.named_steps["estimator"].n_estimators == 200
+    routed = [c for _, _, cols in estimator.named_steps["features"].transformers for c in cols]
+    assert sorted(routed) == ["latest__miss_distance", "latest__risk"]

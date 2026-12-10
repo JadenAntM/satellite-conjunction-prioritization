@@ -21,7 +21,7 @@ C includes level information and can equal the latest value for a one-message vi
 
 Five-fold StratifiedGroupKFold, seed 20261005, splits conservative related groups rather than individual messages. Preprocessing fits only each training partition. Absolute dates are anonymized, so the protocol does not claim temporal generalization.
 
-The optional leave-one-mission-out run evaluates A Logistic and B/D Random Forest at every horizon. Related groups are required to belong to one mission. No training group may overlap the held-out mission. Mission sizes and positive counts are unequal; zero-positive held-out missions have undefined AP/recall. Pooled mission results do not represent a verified daily review queue.
+The optional leave-one-mission-out run evaluates A Logistic, B/D Random Forest and B/D HGB at every horizon. Related groups are required to belong to one mission. No training group may overlap the held-out mission. Mission sizes and positive counts are unequal; zero-positive held-out missions have undefined AP/recall. Pooled mission results do not represent a verified daily review queue.
 
 ## Fixed models
 
@@ -66,6 +66,17 @@ For D−B and RF B/D versus latest ranking, report 1,000 paired related-group an
 At the primary horizon, each outer training fold supplies three inner grouped folds (seed 20261035 + outer fold). Calibrators fit only inner OOF scores and training labels. Platt uses Logistic Regression C=1 on clipped score logits. Isotonic requires at least 50 examples of each class in the outer training set. The raw refit must reproduce the original saved outer scores.
 
 Evaluate raw/Platt/isotonic on outer labels without selecting a method and rescoring those same labels as confirmation. Save training IDs/inner folds and outer provenance. Fixed reliability bins retain counts and descriptive Wilson intervals; they assume independent Bernoulli observations and are imperfect under mission dependence. Tail support can be small even when global Brier improves. These probabilities describe later-message endpoints, not physical collision.
+
+## Final-report extensions
+
+`python -m conjunctions extend` reuses a completed grouped run's matched events, related groups and outer folds, and checks its prediction and input hashes. Each part is a separately recorded experiment; none replaces the fixed models or redefines the primary D−B contrast.
+
+- **weighted**: `class_weight="balanced"` (weights N/(2·N_class)) for all three families on B and D at every cutoff. This is weighted cross-entropy for Logistic Regression and HGB and weighted Gini/leaf proportions for Random Forest. Evaluation prevalence is unchanged; expect worse Brier scores.
+- **tuning**: nested selection at the primary cutoff for B and D. Each outer training fold is split into three inner StratifiedGroupKFold folds (seed 20261135 + outer fold); every grid point is scored by pooled inner out-of-fold AP and the winner is refit on the outer training fold. Grids: Logistic C ∈ {0.01, 0.1, 1, 10}; Random Forest depth ∈ {6, 8, 12} × min leaf ∈ {5, 10, 20}; HGB learning rate ∈ {0.05, 0.1} × iterations ∈ {150, 300} × leaves ∈ {7, 15, 31}. Each grid contains the fixed setting. Outer labels never influence selection.
+- **ensemble**: predeclared unweighted means of saved main-run probabilities for each information set: all three families (`soft_vote`) and Random Forest + HGB (`tree_vote`). No refitting.
+- **ablation**: Random Forest at the primary cutoff, with each of six snapshot groups (`features.snapshot_groups`) removed from B and used alone.
+
+Each extension run writes `*_predictions.csv`, `metrics.csv` and `paired_intervals.csv` (1,000 related-group resamples at the primary cutoff, against the same family's fixed model for weighted/tuned scores and against B Random Forest for ablations and ensembles). Tuning also writes `tuning_selected.csv` and the full inner `tuning_grid.csv`.
 
 ## Reproducibility and claims
 

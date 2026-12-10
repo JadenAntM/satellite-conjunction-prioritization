@@ -51,9 +51,13 @@ python -m conjunctions run --name mission --scheme mission
 
 # Optional: nested probability calibration of D at the primary horizon
 python -m conjunctions calibrate --run results/runs/main
+
+# Final-report model extensions on the main run's folds (writes sibling run directories)
+python -m conjunctions extend --run results/runs/main --name extensions --parts ensemble,weighted,ablation
+python -m conjunctions extend --run results/runs/main --name tuning --parts tuning
 ```
 
-Mission evaluation uses risk-only Logistic Regression and snapshot/history-enhanced Random Forest comparisons. Calibration fits Platt/isotonic mappings using inner training folds; outer labels are only used for evaluation.
+Mission evaluation uses risk-only Logistic Regression and snapshot/history-enhanced Random Forest and HGB comparisons. Calibration fits Platt/isotonic mappings using inner training folds; outer labels are only used for evaluation. `extend` adds class-balanced training, nested hyperparameter selection, predeclared soft-voting ensembles and snapshot feature-group ablations, all paired with the main run's out-of-fold scores (see [the experiment protocol](docs/experiment.md#final-report-extensions)). Nested tuning is the slowest step (about 780 fits).
 
 ## Prepare the progress report
 

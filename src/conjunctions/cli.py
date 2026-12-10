@@ -65,6 +65,11 @@ def main(argv=None):
     calibration = commands.add_parser("calibrate", help="Nested calibration for D at the primary cutoff")
     calibration.add_argument("--run", required=True)
     calibration.add_argument("--processed", default="data/processed")
+    extend = commands.add_parser("extend", help="Final-report extensions (weighting, ablation, nested tuning, ensemble) on a run's folds")
+    extend.add_argument("--run", required=True, help="Completed grouped event run whose folds and predictions are reused")
+    extend.add_argument("--processed", default="data/processed")
+    extend.add_argument("--name", required=True, help="New sibling run directory name")
+    extend.add_argument("--parts", default="weighted,ablation,tuning,ensemble")
     milestone = commands.add_parser("milestone", help="Export report tables, figures, error analysis and an offline demo")
     milestone.add_argument("--run", required=True)
     milestone.add_argument("--output", required=True, help="New output directory; existing directories are protected")
@@ -86,6 +91,10 @@ def main(argv=None):
         elif args.command == "calibrate":
             from .calibration import calibrate_run
             calibrate_run(args.processed, args.run)
+        elif args.command == "extend":
+            from .extensions import run_extensions
+            parts = [p.strip() for p in args.parts.split(",") if p.strip()]
+            print(f"Extensions: {run_extensions(args.processed, args.run, args.name, parts)}")
         elif args.command == "milestone":
             from .milestone import export_milestone
             print(f"Milestone materials: {export_milestone(args.run, args.output)}")
