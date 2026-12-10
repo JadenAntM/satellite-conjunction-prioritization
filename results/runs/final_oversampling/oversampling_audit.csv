@@ -1,0 +1,6 @@
+fold,original_training_n,original_training_positive,resampled_training_n,resampled_training_positive,unique_training_events,evaluation_n,evaluation_positive,target_positive_rate,seed
+0,6955,128,7586,759,6955,1739,32,0.1,20261209
+1,6955,128,7586,759,6955,1739,32,0.1,20261210
+2,6956,128,7587,759,6956,1738,32,0.1,20261211
+3,6955,128,7586,759,6955,1739,32,0.1,20261212
+4,6955,128,7586,759,6955,1739,32,0.1,20261213

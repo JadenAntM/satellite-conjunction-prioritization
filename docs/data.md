@@ -11,7 +11,7 @@
 - SHA-256: `df1500146705305006ea506eeccc97f5c2e9593928d6650c503c4f5b5529d0bb`.
 - Published MD5: `d19dc8875229f2f6893253c38adddc87`.
 
-The downloader uses the official record's file endpoint. Parsing verifies the pinned SHA-256 and reads the raw gzip member directly from the ZIP. No other competition split or private-label table is required. Data are not committed to this repository. The explicit schema and feature allowlist live in `src/conjunctions/schema.py`.
+The downloader uses the official record's file endpoint. Parsing verifies the pinned SHA-256 and reads the raw gzip member directly from the ZIP. No other competition split or private-label table is required. The raw archive is downloaded separately. The final evaluation branch includes the prepared event tables used by the saved runs. The explicit schema and feature allowlist live in `src/conjunctions/schema.py`.
 
 ## Unit of observation and target
 

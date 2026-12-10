@@ -1,6 +1,6 @@
 """Final-report model extensions on the fixed outer folds of a completed grouped run.
 
-Four separately recorded experiments, each reusing the same matched events, related groups and
+Five separately recorded experiments, each reusing the same matched events, related groups and
 outer folds as the main run, so every score is directly paired with the main-run scores:
 
 - weighted: class-balanced versions of every family for information sets B and D at all cutoffs
@@ -12,6 +12,8 @@ outer folds as the main run, so every score is directly paired with the main-run
   the whole outer training fold. Outer labels never influence the selection.
 - ensemble: predeclared soft-voting ensembles computed from the saved main-run probabilities
   (no refitting): the mean of all three families, and the mean of the two tree ensembles.
+- oversampling: duplicate complete positive events inside each training fold to a fixed 10%
+  positive rate, then evaluate unchanged held-out events at the primary cutoff.
 """
 
 from datetime import datetime, timezone
@@ -33,7 +35,7 @@ from .features import feature_columns, snapshot_groups
 from .metrics import paired_bootstrap, score_metrics
 from .models import make_model
 
-PARTS = ("weighted", "ablation", "tuning", "ensemble")
+PARTS = ("weighted", "ablation", "tuning", "ensemble", "oversampling")
 FAMILIES = ("logistic", "random_forest", "hgb")
 GRIDS = {
     "logistic": {"C": [.01, .1, 1, 10]},
@@ -114,6 +116,39 @@ def run_ablation(cohorts, config):
     return pd.concat(parts)
 
 
+def oversample_training(train, seed, positive_rate=.10):
+    """Duplicate training positives to a fixed target rate, preserving original CDM rows."""
+    if not 0 < positive_rate < 1 or set(train.label.unique()) != {0, 1}:
+        raise ValueError("Oversampling needs both classes and a target rate in (0, 1)")
+    positives = train[train.label == 1]
+    negatives = int((train.label == 0).sum())
+    target = int(np.ceil(negatives * positive_rate / (1 - positive_rate)))
+    extra = max(0, target - len(positives))
+    duplicated = positives.sample(n=extra, replace=True, random_state=seed)
+    return pd.concat([train, duplicated], ignore_index=True)
+
+
+def run_oversampling(cohorts, config):
+    events = cohorts[config["primary_cutoff"]]
+    parts, audit = [], []
+    for fold, train, test in _outer(events, config["folds"]):
+        sampled = oversample_training(train, seed=20261209 + fold)
+        if set(sampled.event_id) & set(test.event_id):
+            raise RuntimeError("Oversampling crossed the outer evaluation boundary")
+        part = test[KEYS].assign(cutoff=config["primary_cutoff"])
+        for information, family in product(("B", "D"), ("random_forest", "hgb")):
+            part[f"{information}_{family}_oversampled"] = fit_scores(sampled, test, family, information)
+        audit.append({"fold": fold, "original_training_n": len(train),
+                      "original_training_positive": int(train.label.sum()),
+                      "resampled_training_n": len(sampled), "resampled_training_positive": int(sampled.label.sum()),
+                      "unique_training_events": int(sampled.event_id.nunique()),
+                      "evaluation_n": len(test), "evaluation_positive": int(test.label.sum()),
+                      "target_positive_rate": .10, "seed": 20261209 + fold})
+        parts.append(part)
+        print(f"oversampling: fold={fold}", flush=True)
+    return pd.concat(parts), pd.DataFrame(audit)
+
+
 def run_tuning(cohorts, config):
     events = cohorts[config["primary_cutoff"]]
     parts, selected, grids = [], [], []
@@ -158,7 +193,7 @@ def summarize(output, main, config):
                 metrics.append({"part": part, "cutoff": cutoff, "model": score,
                                 **score_metrics(events.label, events[score], True, config["budgets"])})
                 # Weighted/tuned scores pair with their own fixed model; ablations and ensembles with B RF.
-                base = re.sub(r"_(balanced|tuned)$", "", score) if part in ("weighted", "tuning") else "B_random_forest"
+                base = re.sub(r"_(balanced|tuned|oversampled)$", "", score) if part in ("weighted", "tuning", "oversampling") else "B_random_forest"
                 if cutoff == config["primary_cutoff"]:
                     intervals.extend({"part": part, "cutoff": cutoff, **row} for row in paired_bootstrap(
                         merged, score, base, "evaluation_group", config["bootstrap_repeats"],
@@ -209,6 +244,12 @@ def run_extensions(directory, run, name, parts=PARTS):
         grids.to_csv(output / "tuning_grid.csv", index=False)
         predictions.to_csv(output / "tuning_predictions.csv", index=False)
         selected.to_csv(output / "tuning_selected.csv", index=False)
+    if "oversampling" in parts:
+        predictions, audit = run_oversampling(cohorts, config)
+        predictions.to_csv(output / "oversampling_predictions.csv", index=False)
+        audit.to_csv(output / "oversampling_audit.csv", index=False)
+        info["oversampling"] = {"target_positive_rate": .10, "seed": 20261209,
+                                "method": "Duplicate whole positive rows inside each outer training fold"}
     summarize(output, main, config)
     info.update(completed_utc=datetime.now(timezone.utc).isoformat(), elapsed_seconds=time.monotonic() - started,
                 prediction_sha256={p.name: sha256(p) for p in sorted(output.glob("*_predictions.csv"))})
