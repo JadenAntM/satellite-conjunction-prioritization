@@ -9,7 +9,6 @@ The final evaluation branch includes the exact matched prepared tables and Varun
 ```sh
 python -m conjunctions download
 python -m conjunctions analyze --run results/runs/main --mission-run results/runs/mission --extensions results/runs/extensions results/runs/tuning results/runs/final_oversampling --processed data/processed --archive data/raw/esa_collision_dataset.zip --output results/final_analysis/review
-python scripts/build_evaluation_tables.py --analysis results/final_analysis/review --destination results/final_analysis/review/report
 ```
 
 This regenerates the analysis from saved predictions without refitting. For the oversampling fit, the recorded versions are pandas 3.0.5, NumPy 2.5.3, scikit-learn 1.9.1 and SciPy 1.18.1. The export bundle also contains the fold audit and the complete comparative metrics.
