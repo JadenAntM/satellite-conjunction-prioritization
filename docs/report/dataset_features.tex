@@ -1,8 +1,9 @@
-% Draft: Dataset (10%) and Model Inputs/Features (10%) sections for the course LaTeX template.
+% Dataset (10%) and Model Inputs/Features (10%) sections for the course LaTeX template.
 % Numbers come from `python -m conjunctions prepare` and
 % `python -m conjunctions describe --archive data/raw/esa_collision_dataset.zip --output results/data_summary/<name>`
-% (source SHA-256 df1500...0bb). Copy that folder's dataset_tables.tex and dataset_overview.png next to
-% main.tex and add dataset_features.bib to custom.bib. Regenerate if the data pipeline changes.
+% (source SHA-256 df1500...0bb). The team's export results/data_summary/final/ has identical tables.
+% To use: paste both sections into main.tex, copy dataset_tables.tex and dataset_overview.png from that
+% folder next to main.tex, and append dataset_features.bib to custom.bib (all entries verified 2026-12-10).
 
 \section{Dataset}
 \label{sec:dataset}
@@ -13,7 +14,7 @@ We use the ESA Collision Avoidance Challenge release \citep{esa2021dataset,uriot
 
 \paragraph{Cleaning and eligibility.} We remove exact duplicate rows and would quarantine events with a missing time or risk, two messages at the same time, or inconsistent mission IDs. None of these checks removed anything in this release. Infinite values become missing. Missing predictors are imputed later within training folds (Section~\ref{sec:features}); labels are never imputed. Event eligibility then removes 225 events with fewer than two messages and 4,142 whose final message is not in the last day before TCA (including events ending after TCA). This leaves 10,954 events. Requiring a message visible at the cutoff leaves 10,032, 9,388 and 8,694 events at 2, 3 and 4 days.
 
-\paragraph{Matched population.} Three days is our primary horizon; two and four days are sensitivity checks. So that horizons are compared on the same examples, every cutoff uses the 8,694 events eligible at four days. Only the visible messages change between cutoffs (Table~\ref{tab:population}). The population has 160 high endpoints (1.84\%), so predicting ``low'' for every event would already reach 98.2\% accuracy.
+\paragraph{Matched population.} Three days is our primary horizon; two and four days are sensitivity checks. So that horizons are compared on the same examples, every cutoff uses the 8,694 events eligible at four days. Only the visible messages change between cutoffs (Table~\ref{tab:population}). The population has 160 high endpoints (1.84\%), so predicting ``low'' for every event would already reach 98.2\% accuracy. At this imbalance, accuracy says little about whether high endpoints are found \citep{he2009imbalanced}.
 
 \input{dataset_tables} % tab:population, tab:object-types, tab:feature-groups
 
@@ -31,7 +32,7 @@ We use the ESA Collision Avoidance Challenge release \citep{esa2021dataset,uriot
 \section{Model Inputs and Features}
 \label{sec:features}
 
-All inputs are hand-specified tabular features; we do no representation learning. To test whether each kind of information helps, we compare four fixed input sets (Table~\ref{tab:feature-groups}):
+All inputs are hand-specified tabular features; we do no representation learning. Prior work on this release's competition data has modelled CDM sequences directly with Bayesian deep learning \citep{pinto2020towards}; we instead summarize each visible sequence, so that the same tree and linear models can use it and the value of history can be compared directly with a single snapshot. To test whether each kind of information helps, we compare four fixed input sets (Table~\ref{tab:feature-groups}):
 \begin{itemize}
 \item \textbf{A} (1 feature): latest visible log-risk.
 \item \textbf{B} (97): fields of the latest visible CDM. These are time to TCA; risk estimates, including the Mahalanobis distance (miss distance scaled by uncertainty); relative position and velocity; encounter geometry; the chaser class; and, for both objects, orbit and orbit-determination fields (observation counts, fit residuals and span, orbital elements, apogee/perigee, drag and radiation-pressure coefficients) and uncertainty fields (standard deviations and covariance terms).
@@ -41,7 +42,7 @@ All inputs are hand-specified tabular features; we do no representation learning
 
 \paragraph{Feature engineering.} We chose history fields that directly describe the encounter's risk and how well it is known. For each, we compute the mean, the standard deviation, the maximum, the change from the first to the latest message, that change per day of visible span, and the change over the last message. Levels ignore missing values; changes are missing unless both messages are observed. With one visible message, levels equal the latest value, the standard deviation and change are 0, and the per-day change and last change are missing. Because C contains levels as well as trends, the D-versus-B comparison, not C alone, is our test of history. Every statistic uses only messages at or before the cutoff. Tests confirm that altering or adding later messages leaves all features unchanged.
 
-\paragraph{Preprocessing.} Transformations are fitted on training folds only. Numeric features receive median imputation and a missing-value indicator. Latest log-risk and the six history risk statistics stay on their logarithmic scale. The other 139 numeric features receive a signed $\log(1+|x|)$ transform, because miss distances, uncertainties and covariance determinants span many orders of magnitude. The chaser class is one-hot encoded, and classes unseen in training are ignored. Logistic regression also standardizes its inputs. Of the 147 inputs, 96 are never missing. The 30 velocity-related uncertainty fields are missing in 10.1\% of events. The chaser's radar cross-section estimate is missing most often (30\%), and no input is missing in more than half of events.
+\paragraph{Preprocessing.} Transformations are fitted on training folds only. Numeric features receive median imputation and a missing-value indicator. Latest log-risk and the six history risk statistics stay on their logarithmic scale. The other 139 numeric features receive a signed $\log(1+|x|)$ transform, mainly because miss distances, uncertainties and covariance determinants span many orders of magnitude. All preprocessing uses scikit-learn \citep{pedregosa2011scikit}. The chaser class is one-hot encoded, and classes unseen in training are ignored. Logistic regression also standardizes its inputs. Of the 147 inputs, 96 are never missing. The 30 velocity-related uncertainty fields are missing in 10.1\% of events. The chaser's radar cross-section estimate is missing most often (30\%), and no input is missing in more than half of events.
 
-\paragraph{Selection and augmentation.} The inputs form a fixed allowlist chosen before evaluation; we did not select features using evaluation scores. Event and mission IDs, labels, final risk and fold assignments are never inputs. The four space-weather indices (F10, F3M, SSN, AP) are excluded. % TODO(team): agree on and state the reason for this exclusion.
-We neither augment the data nor synthesize additional positive examples.
+\paragraph{Selection and augmentation.} The inputs form a fixed allowlist chosen before evaluation; we did not select features using evaluation scores. Event and mission IDs, labels, final risk and fold assignments are never inputs. The four space-weather indices (F10, F3M, SSN, AP) are also excluded: they describe solar and geomagnetic activity in general rather than the particular encounter, and without absolute dates we could not check how they relate to the anonymized events. % Team: confirm this matches the original reason for the exclusion.
+Separately reported ablations remove or isolate groups of snapshot fields to measure their contribution; they do not change the input sets. Our main models are unweighted, evaluation folds are never resampled, and no synthetic examples are generated. As separately reported controls for class imbalance \citep{he2009imbalanced}, we also train with class-balanced weights and with positive events duplicated to a 10\% rate within training folds.
