@@ -1,4 +1,4 @@
-% Draft: Dataset (5%) and Model Inputs/Features (5%) sections for the course LaTeX template.
+% Draft: Dataset (10%) and Model Inputs/Features (10%) sections for the course LaTeX template.
 % Numbers come from `python -m conjunctions prepare` and
 % `python -m conjunctions describe --archive data/raw/esa_collision_dataset.zip --output results/data_summary/<name>`
 % (source SHA-256 df1500...0bb). Copy that folder's dataset_tables.tex and dataset_overview.png next to
@@ -44,4 +44,4 @@ All inputs are hand-specified tabular features; we do no representation learning
 \paragraph{Preprocessing.} Transformations are fitted on training folds only. Numeric features receive median imputation and a missing-value indicator. Latest log-risk and the six history risk statistics stay on their logarithmic scale. The other 139 numeric features receive a signed $\log(1+|x|)$ transform, because miss distances, uncertainties and covariance determinants span many orders of magnitude. The chaser class is one-hot encoded, and classes unseen in training are ignored. Logistic regression also standardizes its inputs. Of the 147 inputs, 96 are never missing. The 30 velocity-related uncertainty fields are missing in 10.1\% of events. The chaser's radar cross-section estimate is missing most often (30\%), and no input is missing in more than half of events.
 
 \paragraph{Selection and augmentation.} The inputs form a fixed allowlist chosen before evaluation; we did not select features using evaluation scores. Event and mission IDs, labels, final risk and fold assignments are never inputs. The four space-weather indices (F10, F3M, SSN, AP) are excluded. % TODO(team): agree on and state the reason for this exclusion.
-The fixed-model experiments retain the observed class balance. A separate training-only random-oversampling control duplicates positive rows within each outer training fold; its methods and results are reported in Section~\ref{sec:evaluation}. No synthetic orbital states or additional independent encounters are introduced.
+We neither augment the data nor synthesize additional positive examples.
