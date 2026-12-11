@@ -13,6 +13,18 @@ def test_snapshot_groups_partition_the_snapshot_exactly():
     assert groups["risk estimate"] == ["latest__risk", "latest__max_risk_estimate", "latest__max_risk_scaling"]
 
 
+def test_area_over_mass_coefficients_are_object_properties_not_covariances():
+    groups = snapshot_groups()
+    for side in "tc":
+        assert f"latest__{side}_cr_area_over_mass" in groups["object and orbit properties"]
+        assert f"latest__{side}_cd_area_over_mass" in groups["object and orbit properties"]
+        assert f"latest__{side}_crdot_t" in groups["position/velocity uncertainty"]
+        assert f"latest__{side}_ct_r" in groups["position/velocity uncertainty"]
+    # 22 sigma/covariance terms per object: 6 sigmas, 15 correlations, 1 determinant.
+    assert len(groups["position/velocity uncertainty"]) == 44
+    assert len(groups["object and orbit properties"]) == 19
+
+
 def test_grids_are_small_and_contain_the_fixed_defaults():
     assert len(grid("logistic")) == 4 and len(grid("random_forest")) == 9 and len(grid("hgb")) == 12
     assert {"max_depth": 8, "min_samples_leaf": 10} in grid("random_forest")

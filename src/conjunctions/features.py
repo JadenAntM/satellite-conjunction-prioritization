@@ -1,5 +1,7 @@
 """Fixed latest-message and causal-history information partitions."""
 
+import re
+
 import numpy as np
 import pandas as pd
 
@@ -43,6 +45,7 @@ def summarize_history(visible):
     return row
 
 
+COVARIANCE_TERM = re.compile(r"c[rtn](dot)?_[rtn](dot)?$")
 SNAPSHOT_GROUPS = ("risk estimate", "encounter geometry", "position/velocity uncertainty",
                    "orbit-determination quality", "object and orbit properties", "time to TCA")
 
@@ -57,8 +60,9 @@ def snapshot_group(column):
     if field in ("miss_distance", "relative_speed", "mahalanobis_distance", "geocentric_latitude",
                  "azimuth", "elevation") or field.startswith("relative_"):
         return "encounter geometry"
-    if "sigma" in field or "covariance" in field or any(
-            field[2:].startswith(p) for p in ("cr_", "cn_", "ct_", "crdot", "ctdot", "cndot")):
+    # Covariance terms are c<axis>[dot]_<axis>[dot] (e.g. c_crdot_t). Anchored so the
+    # radiation-pressure coefficient *_cr_area_over_mass stays an object/orbit property.
+    if "sigma" in field or "covariance" in field or COVARIANCE_TERM.match(field[2:]):
         return "position/velocity uncertainty"
     if any(x in field for x in ("lastob", "od_span", "obs_", "residuals", "weighted_rms", "sedr")):
         return "orbit-determination quality"
