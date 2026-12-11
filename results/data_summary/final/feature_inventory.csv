@@ -1,0 +1,148 @@
+feature,information_sets,group,preprocessing,missing_fraction,distinct_values,constant
+latest__time_to_tca,BD,timing,"signed log1p, median imputation + missing indicator",0.0,8643,False
+latest__risk,ABD,risk estimate,"median imputation + missing indicator, log10 risk kept",0.0,4715,False
+latest__max_risk_estimate,BD,risk estimate,"signed log1p, median imputation + missing indicator",0.0,7124,False
+latest__max_risk_scaling,BD,risk estimate,"signed log1p, median imputation + missing indicator",0.0,8569,False
+latest__miss_distance,BD,relative state,"signed log1p, median imputation + missing indicator",0.0,7573,False
+latest__relative_speed,BD,relative state,"signed log1p, median imputation + missing indicator",0.0,5419,False
+latest__relative_position_r,BD,relative state,"signed log1p, median imputation + missing indicator",0.0,6712,False
+latest__relative_position_t,BD,relative state,"signed log1p, median imputation + missing indicator",0.0,8553,False
+latest__relative_position_n,BD,relative state,"signed log1p, median imputation + missing indicator",0.0,8570,False
+latest__relative_velocity_r,BD,relative state,"signed log1p, median imputation + missing indicator",0.0,2337,False
+latest__relative_velocity_t,BD,relative state,"signed log1p, median imputation + missing indicator",0.0,8044,False
+latest__relative_velocity_n,BD,relative state,"signed log1p, median imputation + missing indicator",0.0,8092,False
+latest__t_time_lastob_start,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,2,False
+latest__t_time_lastob_end,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,2,False
+latest__t_recommended_od_span,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,399,False
+latest__t_actual_od_span,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,529,False
+latest__t_obs_available,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,1368,False
+latest__t_obs_used,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,1418,False
+latest__t_residuals_accepted,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,112,False
+latest__t_weighted_rms,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,739,False
+latest__t_rcs_estimate,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.020243846330802853,982,False
+latest__t_cd_area_over_mass,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,5678,False
+latest__t_cr_area_over_mass,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,5409,False
+latest__t_sedr,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,6294,False
+latest__t_j2k_sma,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,8694,False
+latest__t_j2k_ecc,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,8694,False
+latest__t_j2k_inc,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,8694,False
+latest__t_ct_r,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.0,8582,False
+latest__t_cn_r,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.0,8582,False
+latest__t_cn_t,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.0,8582,False
+latest__t_crdot_r,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7705,False
+latest__t_crdot_t,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7705,False
+latest__t_crdot_n,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7705,False
+latest__t_ctdot_r,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7705,False
+latest__t_ctdot_t,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7705,False
+latest__t_ctdot_n,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7705,False
+latest__t_ctdot_rdot,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7705,False
+latest__t_cndot_r,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7705,False
+latest__t_cndot_t,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7705,False
+latest__t_cndot_n,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7705,False
+latest__t_cndot_rdot,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7705,False
+latest__t_cndot_tdot,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7705,False
+latest__c_object_type,BD,chaser object class,"most-frequent imputation, one-hot",0.0,5,False
+latest__c_time_lastob_start,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,3,False
+latest__c_time_lastob_end,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,3,False
+latest__c_recommended_od_span,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,2012,False
+latest__c_actual_od_span,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,2029,False
+latest__c_obs_available,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,361,False
+latest__c_obs_used,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,347,False
+latest__c_residuals_accepted,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,134,False
+latest__c_weighted_rms,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,2306,False
+latest__c_rcs_estimate,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.3004370830457787,801,False
+latest__c_cd_area_over_mass,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,6783,False
+latest__c_cr_area_over_mass,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,6087,False
+latest__c_sedr,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,6790,False
+latest__c_j2k_sma,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,8694,False
+latest__c_j2k_ecc,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,8694,False
+latest__c_j2k_inc,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,8694,False
+latest__c_ct_r,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.0,8578,False
+latest__c_cn_r,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.0,8578,False
+latest__c_cn_t,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.0,8578,False
+latest__c_crdot_r,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7737,False
+latest__c_crdot_t,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7737,False
+latest__c_crdot_n,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7737,False
+latest__c_ctdot_r,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7737,False
+latest__c_ctdot_t,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7737,False
+latest__c_ctdot_n,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7737,False
+latest__c_ctdot_rdot,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7737,False
+latest__c_cndot_r,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7737,False
+latest__c_cndot_t,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7737,False
+latest__c_cndot_n,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7737,False
+latest__c_cndot_rdot,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7737,False
+latest__c_cndot_tdot,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7737,False
+latest__t_span,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,15,False
+latest__c_span,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,58,False
+latest__t_h_apo,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,8694,False
+latest__t_h_per,BD,target orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,8694,False
+latest__c_h_apo,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,8694,False
+latest__c_h_per,BD,chaser orbit and orbit determination,"signed log1p, median imputation + missing indicator",0.0,8694,False
+latest__geocentric_latitude,BD,encounter geometry,"signed log1p, median imputation + missing indicator",0.0,8694,False
+latest__azimuth,BD,encounter geometry,"signed log1p, median imputation + missing indicator",0.0,8461,False
+latest__elevation,BD,encounter geometry,"signed log1p, median imputation + missing indicator",0.0,8544,False
+latest__mahalanobis_distance,BD,risk estimate,"signed log1p, median imputation + missing indicator",0.0,8569,False
+latest__t_position_covariance_det,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.0,8583,False
+latest__c_position_covariance_det,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.0,8579,False
+latest__t_sigma_r,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.0,8580,False
+latest__c_sigma_r,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.0,8577,False
+latest__t_sigma_t,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.0,8580,False
+latest__c_sigma_t,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.0,8578,False
+latest__t_sigma_n,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.0,8581,False
+latest__c_sigma_n,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.0,8577,False
+latest__t_sigma_rdot,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7706,False
+latest__c_sigma_rdot,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7739,False
+latest__t_sigma_tdot,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7704,False
+latest__c_sigma_tdot,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7739,False
+latest__t_sigma_ndot,BD,target uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7702,False
+latest__c_sigma_ndot,BD,chaser uncertainty/covariance,"signed log1p, median imputation + missing indicator",0.10110420979986197,7739,False
+visible_count,CD,sequence length/span,"signed log1p, median imputation + missing indicator",0.0,14,False
+visible_span_days,CD,sequence length/span,"signed log1p, median imputation + missing indicator",0.0,8471,False
+history__risk__mean,CD,history summary,"median imputation + missing indicator, log10 risk kept",0.0,8047,False
+history__risk__std,CD,history summary,"median imputation + missing indicator, log10 risk kept",0.0,7931,False
+history__risk__max,CD,history summary,"median imputation + missing indicator, log10 risk kept",0.0,7402,False
+history__risk__change,CD,history summary,"median imputation + missing indicator, log10 risk kept",0.0,7577,False
+history__risk__rate,CD,history summary,"median imputation + missing indicator, log10 risk kept",0.02357948010121923,7820,False
+history__risk__last_change,CD,history summary,"median imputation + missing indicator, log10 risk kept",0.02357948010121923,5340,False
+history__miss_distance__mean,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8521,False
+history__miss_distance__std,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8417,False
+history__miss_distance__max,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,7735,False
+history__miss_distance__change,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,6186,False
+history__miss_distance__rate,CD,history summary,"signed log1p, median imputation + missing indicator",0.02357948010121923,8477,False
+history__miss_distance__last_change,CD,history summary,"signed log1p, median imputation + missing indicator",0.02357948010121923,3565,False
+history__t_sigma_r__mean,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8629,False
+history__t_sigma_r__std,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8424,False
+history__t_sigma_r__max,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8376,False
+history__t_sigma_r__change,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8408,False
+history__t_sigma_r__rate,CD,history summary,"signed log1p, median imputation + missing indicator",0.02357948010121923,8408,False
+history__t_sigma_r__last_change,CD,history summary,"signed log1p, median imputation + missing indicator",0.02357948010121923,8396,False
+history__t_sigma_t__mean,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8629,False
+history__t_sigma_t__std,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8423,False
+history__t_sigma_t__max,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8376,False
+history__t_sigma_t__change,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8407,False
+history__t_sigma_t__rate,CD,history summary,"signed log1p, median imputation + missing indicator",0.02357948010121923,8407,False
+history__t_sigma_t__last_change,CD,history summary,"signed log1p, median imputation + missing indicator",0.02357948010121923,8393,False
+history__t_sigma_n__mean,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8629,False
+history__t_sigma_n__std,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8424,False
+history__t_sigma_n__max,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8377,False
+history__t_sigma_n__change,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8408,False
+history__t_sigma_n__rate,CD,history summary,"signed log1p, median imputation + missing indicator",0.02357948010121923,8408,False
+history__t_sigma_n__last_change,CD,history summary,"signed log1p, median imputation + missing indicator",0.02357948010121923,8396,False
+history__c_sigma_r__mean,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8634,False
+history__c_sigma_r__std,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8429,False
+history__c_sigma_r__max,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8481,False
+history__c_sigma_r__change,CD,history summary,"signed log1p, median imputation + missing indicator",0.0009201748332183115,8416,False
+history__c_sigma_r__rate,CD,history summary,"signed log1p, median imputation + missing indicator",0.024499654934437544,8416,False
+history__c_sigma_r__last_change,CD,history summary,"signed log1p, median imputation + missing indicator",0.02357948010121923,8379,False
+history__c_sigma_t__mean,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8634,False
+history__c_sigma_t__std,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8428,False
+history__c_sigma_t__max,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8481,False
+history__c_sigma_t__change,CD,history summary,"signed log1p, median imputation + missing indicator",0.0009201748332183115,8415,False
+history__c_sigma_t__rate,CD,history summary,"signed log1p, median imputation + missing indicator",0.024499654934437544,8415,False
+history__c_sigma_t__last_change,CD,history summary,"signed log1p, median imputation + missing indicator",0.02357948010121923,8368,False
+history__c_sigma_n__mean,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8634,False
+history__c_sigma_n__std,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8428,False
+history__c_sigma_n__max,CD,history summary,"signed log1p, median imputation + missing indicator",0.0,8482,False
+history__c_sigma_n__change,CD,history summary,"signed log1p, median imputation + missing indicator",0.0009201748332183115,8415,False
+history__c_sigma_n__rate,CD,history summary,"signed log1p, median imputation + missing indicator",0.024499654934437544,8415,False
+history__c_sigma_n__last_change,CD,history summary,"signed log1p, median imputation + missing indicator",0.02357948010121923,8354,False

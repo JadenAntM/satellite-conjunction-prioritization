@@ -85,7 +85,7 @@ def run_experiment(directory, results, name, config, scheme="event"):
             specs = [(s, f) for s in config["information_sets"] for f in config["families"]]
         else:
             splits = [(i, tr, te) for i, (tr, te) in enumerate(LeaveOneGroupOut().split(events, groups=events.mission_id))]
-            specs = [("A", "logistic"), ("B", "random_forest"), ("D", "random_forest")]
+            specs = [("A", "logistic"), ("B", "random_forest"), ("D", "random_forest"), ("B", "hgb"), ("D", "hgb")]
         for fold, train_index, test_index in splits:
             train, test = events.iloc[train_index], events.iloc[test_index]
             if set(train.evaluation_group) & set(test.evaluation_group):

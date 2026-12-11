@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\begin{tabular}{lrrrrrr}
+\hline
+Approach & AP & ROC-AUC & Hits & Missed & Precision & Recall \\
+\hline
+latest\_risk & 0.231 & 0.926 & 100.000 & 60.000 & 0.230 & 0.625 \\
+training\_prevalence & 0.018 & 0.500 & 8.005 & 151.995 & 0.018 & 0.050 \\
+A\_logistic & 0.230 & 0.923 & 97.000 & 63.000 & 0.223 & 0.606 \\
+A\_random\_forest & 0.178 & 0.886 & 94.000 & 66.000 & 0.216 & 0.588 \\
+A\_hgb & 0.191 & 0.895 & 90.000 & 70.000 & 0.207 & 0.562 \\
+B\_logistic & 0.273 & 0.924 & 103.000 & 57.000 & 0.237 & 0.644 \\
+B\_random\_forest & 0.381 & 0.958 & 120.000 & 40.000 & 0.276 & 0.750 \\
+B\_hgb & 0.376 & 0.951 & 124.000 & 36.000 & 0.285 & 0.775 \\
+C\_logistic & 0.273 & 0.922 & 93.000 & 67.000 & 0.214 & 0.581 \\
+C\_random\_forest & 0.359 & 0.954 & 123.000 & 37.000 & 0.283 & 0.769 \\
+C\_hgb & 0.324 & 0.954 & 113.000 & 47.000 & 0.260 & 0.706 \\
+D\_logistic & 0.251 & 0.933 & 101.000 & 59.000 & 0.232 & 0.631 \\
+D\_random\_forest & 0.372 & 0.960 & 122.000 & 38.000 & 0.280 & 0.762 \\
+D\_hgb & 0.383 & 0.962 & 126.000 & 34.000 & 0.290 & 0.787 \\
+\hline
+\end{tabular}
+\caption{Exploratory 3-day out-of-fold results. Hits, misses, precision and recall use a 5\% review budget; boundary ties share capacity.}
+\label{tab:primary-results}
+\end{table*}

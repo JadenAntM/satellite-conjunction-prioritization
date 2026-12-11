@@ -1,0 +1,40 @@
+{
+  "source_run": "main",
+  "source_manifest_sha256": "8673eda9c91b1b3d3b3dd17ce846244ada990a4ed6c2ff3502bbeee4306ea503",
+  "prediction_sha256": "96323a19435b50e3485204fce957f90bc67f56c0e9d5f3fc3654fcf8f0de231d",
+  "scheme": "event",
+  "primary_cutoff": 3,
+  "source_completed_utc": "2026-12-09T23:35:06.681463+00:00",
+  "evidence_status": "Exploratory internal validation on a previously explored benchmark. Outcomes are final-message endpoints, not observed collisions. Review budgets describe this pooled retrospective cohort, not a daily operational queue.",
+  "export_source_sha256": {
+    "cli.py": "071ef10a6231c41cfbd81cd0ef70cd25ad36388209f214f9540c06a02ac0f309",
+    "calibration.py": "ad7911c08a2aab316d12f0f701a6a9d611253a19658ef3b195794453af18df33",
+    "extensions.py": "8caca9a5b561b27aec0f4c5968698b23cbced609d10e103c1b733c291e17c31d",
+    "plots.py": "9a2faddea9b8826964b489f434f5b6f5b345d498e4e828d6f2276dc1d8292b7f",
+    "__init__.py": "12698288e9bd548575eb89b0e106fe04c7cffa01476ca87ce45d46ad89c10c08",
+    "metrics.py": "15f9d3992e4ac18cf06c2f382530b4165092763437f60b0d832cf70ca7200b07",
+    "experiment.py": "3754279375968dae2c293357e2ff0569875250ca4fca35ae4fa2b3c724e76dc7",
+    "schema.py": "3aa80cdd75e85b55b3786fb0942ac27d2ca888402a22ad6d7b38fb43ada33c25",
+    "data.py": "bb514a5e462edf8d5b4f4d8e4ecc39a4e18865202cb2182fd552782b3226a815",
+    "milestone.py": "9446c2577efe84d35aaf85348727238c7000a80f73110ad3c57e855e8fb5014c",
+    "features.py": "a371f74cd6f3ab16918e38bf505b405d71e7f5e63bdbbc489a3fb5e7a95bad97",
+    "__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "models.py": "adb4637afa11a3f16062c7ebf4a40d41b8cdef7499d637edb4c4793410cfcd90",
+    "describe.py": "ec93b83e6d667b3b8a8cae3176d2a80cb739f2d9417299634a34699eb244e0ed",
+    "archive.py": "233f056121d6ed3990784138cafaed854432d2901dec7b996ab37f325cf6eac7"
+  },
+  "output_sha256": {
+    "primary_results.tex": "70c5fa479dc904227bc284c04953bf619cc9e691b3f8cb331c119db65e00f33b",
+    "case_studies.csv": "9d8a5d7563dbd2550df2bb6421946bfa12295e7d498e4f6ffaeb075168914ce2",
+    "ranking_curves.svg": "c060799d81a524d7f39cf0ee349fbf23557a72304123285fb7aef10190a41ad0",
+    "ranking_curves.png": "88a323898b51f7992bd9e534adb711d823edf715e1f3c546850cdbe4c7cde329",
+    "primary_results.csv": "16f5f917759b9eac4cb0779ec60067a622ff7e32d439ef7ea756f9fd2facc976",
+    "error_summary.csv": "baadd7f37d8a1b6de72bacafbfee23cabcbf88fdf2fa38934dfdc092daa9732b",
+    "ranking_demo.html": "b1182cf2a760722e306da09f5ab266041b49bb05ca10da354ee4c51933ea2085",
+    "review_budgets.csv": "c2592f6e461f13853a4dc889f7f9e34a27a5f964dd1d8df4b4bbe9fc5d48a5db",
+    "REPORT_GUIDE.md": "3860ba22466c7252cf3b6b9a5b9c22684b1b047900ad0bc8bdc6556c346c7d4f",
+    "history_rank_changes.csv": "81f3576f33a4eb25cbdddc4f1256d229ec147c53b34d37c63aea420a2e40b315",
+    "event_analysis.csv": "583627a432c176af2844b350e6ede19be16d511323c98b304e99b3e7ecf5788a",
+    "all_metrics.csv": "f231a7db81309c8f85387eb6d8f64878313f872860d7b49dfc018fd6d87cf12c"
+  }
+}

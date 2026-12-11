@@ -15,4 +15,25 @@ results/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !results/.gitkeep
+**/.cache/
+
+# Shared final-report inputs and runs are committed (see CONTRIBUTING.md); everything else stays local.
+!data/processed/audit.json
+!data/processed/splits.csv
+!data/processed/matched_k2.csv
+!data/processed/matched_k3.csv
+!data/processed/matched_k4.csv
+!results/runs/
+results/runs/*
+!results/runs/main/
+!results/runs/mission/
+!results/runs/extensions/
+!results/runs/tuning/
+!results/runs/final_oversampling/
+!results/milestone/
+results/milestone/*
+!results/milestone/final/
+!results/data_summary/
+results/data_summary/*
+!results/data_summary/final/
 *.joblib

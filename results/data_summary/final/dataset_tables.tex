@@ -1,0 +1,60 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\hline
+Cutoff & Events & High endpoints & Prevalence \\
+\hline
+2 days & 8,694 (10,032) & 160 & 1.84\% \\
+3 days & 8,694 (9,388) & 160 & 1.84\% \\
+4 days & 8,694 (8,694) & 160 & 1.84\% \\
+\hline
+\end{tabular}
+\caption{Matched event population by cutoff (native eligible events in parentheses). The same events, labels, related groups and folds are used at every cutoff.}
+\label{tab:population}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\hline
+Chaser class & Events & High & Prevalence \\
+\hline
+DEBRIS & 5,120 & 91 & 1.78\% \\
+UNKNOWN & 2,491 & 67 & 2.69\% \\
+PAYLOAD & 964 & 1 & 0.10\% \\
+ROCKET BODY & 110 & 1 & 0.91\% \\
+TBA & 9 & 0 & 0.00\% \\
+\hline
+\end{tabular}
+\caption{Chaser object class at the 3-day cutoff. Class is reported by the CDM and does not establish whether a payload is active.}
+\label{tab:object-types}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llrr}
+\hline
+Set & Source group & Features & Missing \\
+\hline
+A & risk estimate & 1 & 0.0\% \\
+\hline
+B & chaser object class & 1 & 0.0\% \\
+B & chaser orbit/OD & 18 & 0.0\% \\
+B & chaser uncertainty & 22 & 10.1\% \\
+B & encounter geometry & 3 & 0.0\% \\
+B & relative state & 8 & 0.0\% \\
+B & risk estimate & 4 & 0.0\% \\
+B & target orbit/OD & 18 & 0.0\% \\
+B & target uncertainty & 22 & 10.1\% \\
+B & timing & 1 & 0.0\% \\
+\hline
+C & history summary & 48 & 0.0\% \\
+C & sequence length/span & 2 & 0.0\% \\
+\hline
+\end{tabular}
+\caption{Raw input columns per information set at the 3-day cutoff, before missing indicators and one-hot encoding, with the median share of events missing each column. OD: orbit determination. A is contained in B; D is B plus C.}
+\label{tab:feature-groups}
+\end{table}

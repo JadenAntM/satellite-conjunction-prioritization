@@ -54,6 +54,18 @@ def score_metrics(labels, scores, probability=True, budgets=(.01, .02, .05, .10)
     return result
 
 
+def confusion_at_budget(labels, scores, fraction=.05):
+    """Expected confusion counts for a full-cohort queue with label-blind boundary ties."""
+    labels, scores = validate_scores(labels, scores)
+    budget = budget_metrics(labels, scores, fraction)
+    tp, fp, fn = budget["hits"], budget["false_reviews"], budget["missed"]
+    tn = float(len(labels) - labels.sum() - fp)
+    denominator = 2 * tp + fp + fn
+    return {**budget, "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+            "f1": 2 * tp / denominator if denominator else np.nan,
+            "accuracy": (tp + tn) / len(labels)}
+
+
 def workload_at_recall(labels, scores, recall):
     labels, scores = validate_scores(labels, scores)
     if not 0 < recall <= 1:

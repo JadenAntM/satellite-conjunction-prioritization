@@ -65,9 +65,21 @@ def main(argv=None):
     calibration = commands.add_parser("calibrate", help="Nested calibration for D at the primary cutoff")
     calibration.add_argument("--run", required=True)
     calibration.add_argument("--processed", default="data/processed")
+    extend = commands.add_parser("extend", help="Final-report extensions (weighting, ablation, nested tuning, ensemble) on a run's folds")
+    extend.add_argument("--run", required=True, help="Completed grouped event run whose folds and predictions are reused")
+    extend.add_argument("--processed", default="data/processed")
+    extend.add_argument("--name", required=True, help="New sibling run directory name")
+    extend.add_argument("--parts", default="weighted,ablation,tuning,ensemble")
     milestone = commands.add_parser("milestone", help="Export report tables, figures, error analysis and an offline demo")
     milestone.add_argument("--run", required=True)
     milestone.add_argument("--output", required=True, help="New output directory; existing directories are protected")
+    analysis = commands.add_parser("analyze", help="Final evaluation, subgroup errors, calibration and case studies")
+    analysis.add_argument("--run", required=True)
+    analysis.add_argument("--mission-run")
+    analysis.add_argument("--extensions", nargs="*", default=[])
+    analysis.add_argument("--processed")
+    analysis.add_argument("--archive")
+    analysis.add_argument("--output", required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "download":
@@ -86,8 +98,15 @@ def main(argv=None):
         elif args.command == "calibrate":
             from .calibration import calibrate_run
             calibrate_run(args.processed, args.run)
+        elif args.command == "extend":
+            from .extensions import run_extensions
+            parts = [p.strip() for p in args.parts.split(",") if p.strip()]
+            print(f"Extensions: {run_extensions(args.processed, args.run, args.name, parts)}")
         elif args.command == "milestone":
             from .milestone import export_milestone
             print(f"Milestone materials: {export_milestone(args.run, args.output)}")
+        elif args.command == "analyze":
+            from .final_analysis import export_final_analysis
+            print(f"Final evaluation: {export_final_analysis(args.run, args.output, args.mission_run, args.extensions, args.processed, args.archive)}")
     except (ValueError, FileNotFoundError, FileExistsError) as error:
         parser.exit(2, f"Error: {error}\n")

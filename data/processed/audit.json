@@ -1,0 +1,58 @@
+{
+  "raw_rows": 199082,
+  "exact_duplicate_rows": 0,
+  "conflicting_timestamp_rows": 0,
+  "invalid_time_or_risk_rows": 0,
+  "quarantined_events": [],
+  "source_sha256": "df1500146705305006ea506eeccc97f5c2e9593928d6650c503c4f5b5529d0bb",
+  "matched_events": 8694,
+  "matched_positives": 160,
+  "matched_groups": 8637,
+  "missions": 19,
+  "native_counts": [
+    {
+      "cutoff": 2,
+      "events": 10032,
+      "positives": 201
+    },
+    {
+      "cutoff": 3,
+      "events": 9388,
+      "positives": 179
+    },
+    {
+      "cutoff": 4,
+      "events": 8694,
+      "positives": 160
+    }
+  ],
+  "preparation_config": {
+    "cutoffs": [
+      2,
+      3,
+      4
+    ],
+    "primary_cutoff": 3,
+    "information_sets": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "families": [
+      "logistic",
+      "random_forest",
+      "hgb"
+    ],
+    "folds": 5,
+    "split_seed": 20261005,
+    "bootstrap_seed": 20261055,
+    "bootstrap_repeats": 1000,
+    "budgets": [
+      0.01,
+      0.02,
+      0.05,
+      0.1
+    ]
+  }
+}
