@@ -4,7 +4,7 @@ An applied machine learning project studying how to rank satellite conjunctions 
 
 **Research question:** At three days before closest approach, do fields in the latest conjunction data message (CDM) improve ranking of high-risk final-message endpoints over latest risk alone, and does visible message history add predictive value beyond that snapshot?
 
-The target is a later **message estimate**, not an observed collision. Model probabilities refer to that binary endpoint. This repository contains the reproducible project code, fixed experiment settings, tests and essential data/method documentation. Generated data and experiment outputs stay local.
+The target is a later **message estimate**, not an observed collision. Model probabilities refer to that binary endpoint. This repository contains the reproducible project code, fixed experiment settings, tests and essential data/method documentation. The final evaluation branch also preserves the exact prepared tables and saved predictions used in the report.
 
 ## Setup
 
@@ -26,8 +26,8 @@ On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerS
 
 ```bash
 python -m conjunctions download
-python -m conjunctions prepare
-python -m conjunctions run --name main
+python -m conjunctions prepare --output data/processed/rebuilt
+python -m conjunctions run --processed data/processed/rebuilt --name rebuilt_main
 ```
 
 `download` retrieves the official ESA archive (about 221 MB) and verifies its SHA-256. If it is already present, it is verified and reused. An existing verified archive can also be supplied with `prepare --archive PATH`; no source directory needs to be part of this checkout.
@@ -69,6 +69,16 @@ python -m conjunctions milestone --run results/runs/main --output results/milest
 
 Open `results/milestone/main/REPORT_GUIDE.md` and `ranking_demo.html` locally. Exports verify the source prediction hash and protect existing directories. Generated files remain local. See [the progress report checklist](docs/progress_report.md) for the course requirements, interpretation notes, reproducibility handoff and submission checklist.
 
+## Final evaluation and error analysis
+
+After running the experiments, export the final report's split counts, subgroup scores, budget confusion matrices, case studies and calibration figures:
+
+```sh
+python -m conjunctions analyze --run results/runs/final_main --mission-run results/runs/final_mission --extensions results/runs/final_extensions --processed data/processed --archive data/raw/esa_collision_dataset.zip --output results/final_analysis/final_main
+```
+
+See [the evaluation handoff](docs/final_evaluation.md) for commands that reuse the saved final runs or create new ones and the meaning of each exported table. The [external-validation audit](docs/external_validation.md) addresses the TA feedback and records why the explored ESA data remain exploratory. The optional `oversampling` extension duplicates complete positive rows inside training folds and keeps evaluation prevalence unchanged.
+
 ## What we compare
 
 | Set | Information | Fields |
@@ -91,8 +101,8 @@ tests/                    Timing, leakage, grouping, metrics and pipeline checks
 docs/data.md              Source, attribution, label and field semantics
 docs/experiment.md        Comparison design and interpretation limits
 data/raw/                 Ignored downloaded archive
-data/processed/           Ignored matched event tables and split/audit records
-results/                  Ignored predictions, metrics, curves and figures
+data/processed/           Matched event tables and split/audit records
+results/                  Saved final predictions, metrics, curves and figures
 ```
 
 Each run stores input/source hashes, package versions, settings and completion metadata. Results include `metrics.csv`, `fold_metrics.csv`, `budgets.csv`, `workload.csv`, `paired_intervals.csv`, saved predictions and a horizon figure. Review fractions needed for 80/90/95% capture are retrospective curves, not deployment thresholds.
@@ -103,4 +113,4 @@ Data: [ESA Collision Avoidance Challenge release](https://zenodo.org/records/446
 
 This is a previously explored public benchmark. These runs are exploratory internal validation, not a new independent final test. A different split seed cannot restore independence. Mission holdout provides limited domain evidence, not chronological validation. No automatic dismissal of alerts, physical collision prediction or manoeuvre/fuel-saving claim follows from the scores.
 
-To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md). Commit code, tests, configurations and concise documentation; keep downloaded data, fitted models and generated experiment artifacts out of Git.
+To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md). Keep the raw archive, fitted models and routine experiment outputs local.

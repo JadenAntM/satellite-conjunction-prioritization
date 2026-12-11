@@ -1,0 +1,9 @@
+part,cutoff,left,right,cluster,clusters,metric,difference,lo95,hi95,resamples,valid_resamples
+oversampling,3,B_random_forest_oversampled,B_random_forest,evaluation_group,8637,ap,-0.0010379779896185215,-0.031314744348682866,0.028375012182952956,1000,1000
+oversampling,3,B_random_forest_oversampled,B_random_forest,evaluation_group,8637,top5_recall,0.03749999999999998,0.0,0.07144141829393624,1000,1000
+oversampling,3,B_hgb_oversampled,B_hgb,evaluation_group,8637,ap,-0.02951609663306476,-0.06076228777402524,0.00486893237243485,1000,1000
+oversampling,3,B_hgb_oversampled,B_hgb,evaluation_group,8637,top5_recall,-0.018750000000000044,-0.05618153089887643,0.011629606963144313,1000,1000
+oversampling,3,D_random_forest_oversampled,D_random_forest,evaluation_group,8637,ap,0.01943031082291813,-0.013677745580639264,0.04863688334086936,1000,1000
+oversampling,3,D_random_forest_oversampled,D_random_forest,evaluation_group,8637,top5_recall,0.012500000000000067,-0.025806451612903184,0.05781186987498316,1000,1000
+oversampling,3,D_hgb_oversampled,D_hgb,evaluation_group,8637,ap,0.011406194137116743,-0.020247282201083978,0.04208579311449525,1000,1000
+oversampling,3,D_hgb_oversampled,D_hgb,evaluation_group,8637,top5_recall,-0.018749999999999933,-0.06758645291253984,0.024848602484471984,1000,1000
